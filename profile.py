@@ -1,17 +1,19 @@
+MONTHS_PER_YEAR = 12
 
-def calculateYearlySalary(monthlySalary):
-    return monthlySalary * 12
-
+def calculate_yearly_salary(monthly_salary):
+    """
+    Calculate and return the yearly salary.
+    """
+    return monthly_salary * MONTHS_PER_YEAR
 
 name = input("Name: ")
 age = int(input("Age: "))
-monthlySalary = float(input("Monthly salary: "))
+monthly_salary = float(input("Monthly salary: "))
 
-yearlySalary = calculateYearlySalary(monthlySalary)
+yearly_salary = calculate_yearly_salary(monthly_salary)
 
 print("-----------------------------")
 print(f"Name            : {name}")
 print(f"Age             : {age}")
-print(f"Monthly salary  : {monthlySalary:,.2f}")
-print(f"Yearly salary   : {yearlySalary:,.2f}")
-
+print(f"Monthly salary  : {monthly_salary:,.2f}")
+print(f"Yearly salary   : {yearly_salary:,.2f}")
