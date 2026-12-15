@@ -27,3 +27,28 @@ print(f"All skills: {sorted(all_skills)}")
 print(f"Asha salary: {salary_by_name.get('Asha', 0)}")
 print(f"Unknown salary: {salary_by_name.get('Unknown', 0)}")
 
+# Part (b): comprehensions only, no for loop that appends.
+high_earners = [employee["name"] for employee in employees if employee["salary"] > 60000]
+depts = {employee["dept"] for employee in employees}
+headcount = {
+    dept: sum(1 for employee in employees if employee["dept"] == dept)
+    for dept in DEPTS
+}
+avg_salary = {
+    dept: round(
+        sum(employee["salary"] for employee in employees if employee["dept"] == dept)
+        / headcount[dept],
+        2,
+    )
+    for dept in DEPTS
+}
+labels = [
+    "senior" if employee["salary"] >= 90000 else "regular"
+    for employee in employees
+]
+
+print(f"High earners: {high_earners}")
+print(f"Departments: {sorted(depts)}")
+print(f"Headcount: {headcount}")
+print(f"Average salary: {avg_salary}")
+print(f"Labels: {labels}")
