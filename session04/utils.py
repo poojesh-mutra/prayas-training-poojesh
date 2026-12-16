@@ -1,3 +1,30 @@
+import functools
+import time
+
+
+def timer(func):
+    """Print how long a function takes."""
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        start = time.perf_counter()
+        result = func(*args, **kwargs)
+        end = time.perf_counter()
+        print(f"{func.__name__} took {end - start:.6f} seconds")
+        return result
+
+    return wrapper
+
+
+def log_call(func):
+    """Print a function name and its arguments before the call."""
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        print(f"calling {func.__name__} args={args} kwargs={kwargs}")
+        return func(*args, **kwargs)
+
+    return wrapper
+
+@log_call
 def net_pay(gross: float, tax_rate: float = 0.1, bonus: float = 0) -> float:
     """Return pay after tax, plus bonus."""
     pay = gross - (gross * tax_rate) + bonus
