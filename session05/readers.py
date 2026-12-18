@@ -1,7 +1,6 @@
 import csv
 import json
 from abc import ABC, abstractmethod
-
 from models import Employee
 
 class BaseReader(ABC):
